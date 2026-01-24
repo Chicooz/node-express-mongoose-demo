@@ -1,4 +1,3 @@
-FILE: app/utils/textUtils.js
 // textUtils.js
 
 /**
@@ -74,4 +73,37 @@ export function capitalizeFirstLetter(input) {
         throw new TypeError('Input must be a string, null, or undefined.');
     }
     return input.charAt(0).toUpperCase() + input.slice(1);
+}
+
+/**
+ * Reverses a string.
+ * @param {string | null | undefined} input - The string to reverse.
+ * @returns {string} The reversed string or an empty string if input is null or undefined.
+ * @throws {TypeError} If the input is not a string, null, or undefined.
+ */
+export function reverseString(input) {
+    if (input === null || input === undefined) {
+        return '';
+    }
+    if (typeof input !== 'string') {
+        throw new TypeError('Input must be a string, null, or undefined.');
+    }
+    return input.split('').reverse().join('');
+}
+
+/**
+ * Checks if a string is a palindrome.
+ * @param {string | null | undefined} input - The string to check.
+ * @returns {boolean} True if the string is a palindrome, false otherwise.
+ * @throws {TypeError} If the input is not a string, null, or undefined.
+ */
+export function isPalindrome(input) {
+    if (input === null || input === undefined) {
+        return false;
+    }
+    if (typeof input !== 'string') {
+        throw new TypeError('Input must be a string, null, or undefined.');
+    }
+    const reversed = input.split('').reverse().join('');
+    return input === reversed;
 }

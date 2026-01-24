@@ -107,3 +107,120 @@ export function isPalindrome(input) {
     const reversed = input.split('').reverse().join('');
     return input === reversed;
 }
+
+/**
+ * Converts a string to lowercase.
+ * @param {string | null | undefined} input - The string to convert.
+ * @returns {string} The lowercase string or an empty string if input is null or undefined.
+ * @throws {TypeError} If the input is not a string, null, or undefined.
+ */
+export function toLowerCase(input) {
+    if (input === null || input === undefined) {
+        return '';
+    }
+    if (typeof input !== 'string') {
+        throw new TypeError('Input must be a string, null, or undefined.');
+    }
+    return input.toLowerCase();
+}
+
+/**
+ * Removes extra whitespace from a string, collapsing multiple spaces and trimming ends.
+ * @param {string | null | undefined} input - The string to clean up.
+ * @returns {string} The cleaned string or an empty string if input is null or undefined.
+ * @throws {TypeError} If the input is not a string, null, or undefined.
+ */
+export function removeExtraSpaces(input) {
+    if (input === null || input === undefined) {
+        return '';
+    }
+    if (typeof input !== 'string') {
+        throw new TypeError('Input must be a string, null, or undefined.');
+    }
+    return input.replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Capitalizes the first letter of each word in a string.
+ * @param {string | null | undefined} input - The string to convert.
+ * @returns {string} The title-cased string or an empty string if input is null or undefined.
+ * @throws {TypeError} If the input is not a string, null, or undefined.
+ */
+export function titleCase(input) {
+    if (input === null || input === undefined) {
+        return '';
+    }
+    if (typeof input !== 'string') {
+        throw new TypeError('Input must be a string, null, or undefined.');
+    }
+    return input
+        .split(' ')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+        .join(' ');
+}
+
+/**
+ * Truncates a string to a specified length and appends an ellipsis if truncated.
+ * @param {string | null | undefined} input - The string to truncate.
+ * @param {number} maxLength - The maximum length of the result string.
+ * @param {string} [ellipsis='...'] - The string to append if truncation occurs.
+ * @returns {string} The truncated string or an empty string if input is null or undefined.
+ * @throws {TypeError} If the input is not a string, null, or undefined, or if maxLength is not a number.
+ */
+export function truncateString(input, maxLength, ellipsis = '...') {
+    if (input === null || input === undefined) {
+        return '';
+    }
+    if (typeof input !== 'string') {
+        throw new TypeError('Input must be a string, null, or undefined.');
+    }
+    if (typeof maxLength !== 'number' || maxLength < 0) {
+        throw new TypeError('maxLength must be a non-negative number.');
+    }
+    if (input.length <= maxLength) {
+        return input;
+    }
+    return input.substring(0, maxLength) + ellipsis;
+}
+
+/**
+ * Generates a URL-friendly slug from a string.
+ * @param {string | null | undefined} input - The string to slugify.
+ * @returns {string} The generated slug or an empty string if input is null or undefined.
+ * @throws {TypeError} If the input is not a string, null, or undefined.
+ */
+export function slugify(input) {
+    if (input === null || input === undefined) {
+        return '';
+    }
+    if (typeof input !== 'string') {
+        throw new TypeError('Input must be a string, null, or undefined.');
+    }
+    return input
+        .normalize('NFKD')
+        .trim()
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, '')
+        .replace(/[\s_-]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+}
+
+/**
+ * Counts the number of words in a string.
+ * @param {string | null | undefined} input - The string to analyze.
+ * @returns {number} The word count (0 for null, undefined, or empty string).
+ * @throws {TypeError} If the input is not a string, null, or undefined.
+ */
+export function countWords(input) {
+    if (input === null || input === undefined) {
+        return 0;
+    }
+    if (typeof input !== 'string') {
+        throw new TypeError('Input must be a string, null, or undefined.');
+    }
+    const trimmed = input.trim();
+    if (trimmed === '') {
+        return 0;
+    }
+    return trimmed.split(/\s+/).length;
+}

@@ -272,3 +272,53 @@ export function isNumeric(input) {
     }
     return /^[0-9]+$/.test(input);
 }
+
+/**
+ * Extracts all email addresses from a string.
+ * @param {string | null | undefined} input - The string to search for email addresses.
+ * @returns {string[]} An array of email addresses found in the string.
+ * @throws {TypeError} If the input is not a string, null, or undefined.
+ */
+export function extractEmails(input) {
+    if (input === null || input === undefined) {
+        return [];
+    }
+    if (typeof input !== 'string') {
+        throw new TypeError('Input must be a string, null, or undefined.');
+    }
+    const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
+    return input.match(emailRegex) || [];
+}
+
+/**
+ * Checks if a string is a valid email address.
+ * @param {string | null | undefined} input - The string to check.
+ * @returns {boolean} True if the string is a valid email address, false otherwise.
+ * @throws {TypeError} If the input is not a string, null, or undefined.
+ */
+export function isValidEmail(input) {
+    if (input === null || input === undefined) {
+        return false;
+    }
+    if (typeof input !== 'string') {
+        throw new TypeError('Input must be a string, null, or undefined.');
+    }
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    return emailRegex.test(input);
+}
+
+/**
+ * Converts a camelCase string to kebab-case.
+ * @param {string | null | undefined} input - The camelCase string to convert.
+ * @returns {string} The kebab-case string or an empty string if input is null or undefined.
+ * @throws {TypeError} If the input is not a string, null, or undefined.
+ */
+export function camelToKebabCase(input) {
+    if (input === null || input === undefined) {
+        return '';
+    }
+    if (typeof input !== 'string') {
+        throw new TypeError('Input must be a string, null, or undefined.');
+    }
+    return input.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+}

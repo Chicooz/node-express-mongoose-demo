@@ -224,3 +224,51 @@ export function countWords(input) {
     }
     return trimmed.split(/\s+/).length;
 }
+
+/**
+ * Removes all non-alphanumeric characters from a string.
+ * @param {string | null | undefined} input - The string to clean.
+ * @returns {string} The cleaned string or an empty string if input is null or undefined.
+ * @throws {TypeError} If the input is not a string, null, or undefined.
+ */
+export function removeNonAlphanumeric(input) {
+    if (input === null || input === undefined) {
+        return '';
+    }
+    if (typeof input !== 'string') {
+        throw new TypeError('Input must be a string, null, or undefined.');
+    }
+    return input.replace(/[^a-zA-Z0-9]/g, '');
+}
+
+/**
+ * Checks if a string contains only alphabetic characters.
+ * @param {string | null | undefined} input - The string to check.
+ * @returns {boolean} True if the string contains only alphabetic characters, false otherwise.
+ * @throws {TypeError} If the input is not a string, null, or undefined.
+ */
+export function isAlphabetic(input) {
+    if (input === null || input === undefined) {
+        return false;
+    }
+    if (typeof input !== 'string') {
+        throw new TypeError('Input must be a string, null, or undefined.');
+    }
+    return /^[a-zA-Z]+$/.test(input);
+}
+
+/**
+ * Checks if a string contains only numeric characters.
+ * @param {string | null | undefined} input - The string to check.
+ * @returns {boolean} True if the string contains only numeric characters, false otherwise.
+ * @throws {TypeError} If the input is not a string, null, or undefined.
+ */
+export function isNumeric(input) {
+    if (input === null || input === undefined) {
+        return false;
+    }
+    if (typeof input !== 'string') {
+        throw new TypeError('Input must be a string, null, or undefined.');
+    }
+    return /^[0-9]+$/.test(input);
+}

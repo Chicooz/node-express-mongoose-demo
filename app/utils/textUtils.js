@@ -1,3 +1,4 @@
+FILE: app/utils/textUtils.js
 // textUtils.js
 
 /**
@@ -57,4 +58,20 @@ export function replaceSubstring(input, search, replacement) {
         throw new TypeError('Search and replacement must be strings.');
     }
     return input.split(search).join(replacement);
+}
+
+/**
+ * Capitalizes the first letter of a string.
+ * @param {string | null | undefined} input - The string to capitalize.
+ * @returns {string} The capitalized string or an empty string if input is null or undefined.
+ * @throws {TypeError} If the input is not a string, null, or undefined.
+ */
+export function capitalizeFirstLetter(input) {
+    if (input === null || input === undefined) {
+        return '';
+    }
+    if (typeof input !== 'string') {
+        throw new TypeError('Input must be a string, null, or undefined.');
+    }
+    return input.charAt(0).toUpperCase() + input.slice(1);
 }

@@ -6,6 +6,17 @@ on:
 jobs:
   qa:
     runs-on: ubuntu-latest
+    env:
+      GOOGLE_CLIENTID: ${{ secrets.GOOGLE_CLIENTID }}
+      GOOGLE_SECRET: ${{ secrets.GOOGLE_SECRET }}
+      FACEBOOK_CLIENTID: ${{ secrets.FACEBOOK_CLIENTID }}
+      FACEBOOK_SECRET: ${{ secrets.FACEBOOK_SECRET }}
+      TWITTER_CLIENTID: ${{ secrets.TWITTER_CLIENTID }}
+      TWITTER_SECRET: ${{ secrets.TWITTER_SECRET }}
+      LINKEDIN_CLIENTID: ${{ secrets.LINKEDIN_CLIENTID }}
+      LINKEDIN_SECRET: ${{ secrets.LINKEDIN_SECRET }}
+      GITHUB_CLIENTID: dummy-GITHUB_CLIENTID
+      GITHUB_SECRET: dummy-GITHUB_SECRET
     steps:
       - uses: actions/checkout@v4
       

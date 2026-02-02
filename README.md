@@ -55,6 +55,36 @@ $ npm start
 
 Then visit [http://localhost:3000/](http://localhost:3000/)
 
+## Public APIs
+
+### Articles
+- `GET /articles`: List all articles.
+- `POST /articles`: Create a new article.
+- `GET /articles/:id`: Get a specific article by ID.
+- `PUT /articles/:id`: Update an article by ID.
+- `DELETE /articles/:id`: Delete an article by ID.
+
+### Comments
+- `POST /articles/:articleId/comments`: Add a comment to an article.
+- `DELETE /articles/:articleId/comments/:commentId`: Delete a comment from an article.
+
+### Users
+- `POST /users`: Create a new user.
+- `GET /users/:id`: Get a specific user by ID.
+
+## Configuration
+
+The application requires several environment variables to be set for third-party integrations and image uploads. These include:
+
+- `FACEBOOK_CLIENTID` and `FACEBOOK_SECRET`
+- `TWITTER_CLIENTID` and `TWITTER_SECRET`
+- `GITHUB_CLIENTID` and `GITHUB_SECRET`
+- `LINKEDIN_CLIENTID` and `LINKEDIN_SECRET`
+- `GOOGLE_CLIENTID` and `GOOGLE_SECRET`
+- `IMAGER_S3_KEY`, `IMAGER_S3_SECRET`, and `IMAGER_S3_BUCKET` for image uploads
+
+Ensure these are set in your environment or in a `.env` file for development.
+
 ## Tests
 
 ```sh

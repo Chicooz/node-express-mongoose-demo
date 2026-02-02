@@ -55,6 +55,40 @@ $ npm start
 
 Then visit [http://localhost:3000/](http://localhost:3000/)
 
+## Public APIs
+
+### Articles
+- **GET /articles**: List all articles
+- **POST /articles**: Create a new article
+- **GET /articles/:id**: Get a specific article
+- **PUT /articles/:id**: Update an article
+- **DELETE /articles/:id**: Delete an article
+
+### Comments
+- **POST /articles/:articleId/comments**: Add a comment to an article
+- **DELETE /articles/:articleId/comments/:commentId**: Delete a comment
+
+### Users
+- **POST /users**: Create a new user
+- **GET /users/:id**: Get user profile
+
+## Configuration
+
+### Environment Variables
+- **FACEBOOK_CLIENTID**: Facebook OAuth client ID
+- **FACEBOOK_SECRET**: Facebook OAuth secret
+- **TWITTER_CLIENTID**: Twitter OAuth client ID
+- **TWITTER_SECRET**: Twitter OAuth secret
+- **GITHUB_CLIENTID**: GitHub OAuth client ID
+- **GITHUB_SECRET**: GitHub OAuth secret
+- **LINKEDIN_CLIENTID**: LinkedIn OAuth client ID
+- **LINKEDIN_SECRET**: LinkedIn OAuth secret
+- **GOOGLE_CLIENTID**: Google OAuth client ID
+- **GOOGLE_SECRET**: Google OAuth secret
+- **IMAGER_S3_KEY**: AWS S3 key for image uploads
+- **IMAGER_S3_SECRET**: AWS S3 secret for image uploads
+- **IMAGER_S3_BUCKET**: AWS S3 bucket for image uploads
+
 ## Tests
 
 ```sh

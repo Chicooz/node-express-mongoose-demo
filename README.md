@@ -61,6 +61,33 @@ Then visit [http://localhost:3000/](http://localhost:3000/)
 $ npm test
 ```
 
+## API Documentation
+
+### Articles
+
+- **List Articles**: `GET /articles`
+  - Retrieves a list of articles.
+
+- **Create Article**: `POST /articles`
+  - Creates a new article.
+
+- **Show Article**: `GET /articles/:id`
+  - Retrieves a specific article by ID.
+
+- **Update Article**: `PUT /articles/:id`
+  - Updates an existing article by ID.
+
+- **Delete Article**: `DELETE /articles/:id`
+  - Deletes an article by ID.
+
+### Users
+
+- **Create User**: `POST /users`
+  - Registers a new user.
+
+- **Show User Profile**: `GET /users/:id`
+  - Retrieves a user's profile by ID.
+
 ## License
 
 MIT
